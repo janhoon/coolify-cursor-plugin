@@ -1,0 +1,42 @@
+{
+  "name": "coolify",
+  "displayName": "Coolify",
+  "version": "0.2.0",
+  "description": "Operate a self-hosted Coolify instance from Cursor: apps, deploys, logs, and env names. Never prints secrets.",
+  "author": {
+    "name": "Jan Hoon"
+  },
+  "homepage": "https://github.com/janhoon/coolify-cursor-plugin",
+  "repository": "https://github.com/janhoon/coolify-cursor-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "coolify",
+    "paas",
+    "deploy",
+    "docker",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "coolify",
+    "infra",
+    "mcp"
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "COOLIFY_URL": {
+        "type": "string",
+        "title": "Coolify URL",
+        "description": "Base URL of the Coolify instance, no trailing slash. Example: https://coolify.example.com"
+      },
+      "COOLIFY_TOKEN": {
+        "type": "string",
+        "title": "Coolify API token",
+        "description": "Team-scoped Bearer token from Coolify → Keys & Tokens / API. Never commit this value."
+      }
+    },
+    "required": ["COOLIFY_URL", "COOLIFY_TOKEN"]
+  }
+}

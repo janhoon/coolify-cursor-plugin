@@ -1,0 +1,13 @@
+---
+description: House rules for operating Coolify. Never print secrets. Prefer UUID and API over the dashboard.
+alwaysApply: true
+---
+
+# Coolify ops
+
+- Address resources by Coolify UUID, not by clicking around the dashboard.
+- Never print API tokens, OIDC client ids/secrets, or environment values. Key names and locked/unlocked is enough.
+- Session cookies are not API auth. Use `Authorization: Bearer` against `/api/v1`. A cookie session returns 401.
+- Do not Save a Coolify form that shows unsaved changes unless you just edited that form. A dirty empty start command can restore `bash -c` with no argument and crash the container.
+- Built-in MCP at `/mcp` is the read path. Writes (deploy, restart, env create/update) use `/api/v1` unless the live MCP already exposes that tool.
+- Prove health on the public URL after a deploy. A Coolify "Running" badge is not enough when the proxy strips a path prefix.
