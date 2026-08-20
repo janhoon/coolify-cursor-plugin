@@ -1,8 +1,8 @@
 {
   "name": "coolify",
   "displayName": "Coolify",
-  "version": "0.2.0",
-  "description": "Operate a self-hosted Coolify instance from Cursor: apps, deploys, logs, and env names. Never prints secrets.",
+  "version": "0.3.0",
+  "description": "Operate a self-hosted Coolify instance from Cursor: apps, deploys, logs, env names, and webhook existence. Never prints secrets.",
   "author": {
     "name": "Jan Hoon"
   },

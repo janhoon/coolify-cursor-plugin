@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-08-20
+
+- Add `coolify-api` stdio MCP with `application_webhook` (REST `GET /api/v1/applications/{uuid}`).
+- Default webhook output is exists / uuid / provider names only. `reveal=true` is for CI secret storage; clients must not echo URL or token.
+
 ## 0.2.0 — 2026-08-16
 
 - Genericize for marketplace: no instance URL default, no host-specific inventory.
