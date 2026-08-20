@@ -6,6 +6,16 @@
       "headers": {
         "Authorization": "Bearer ${COOLIFY_TOKEN}"
       }
+    },
+    "coolify-api": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/coolify-api/server.mjs"],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "COOLIFY_URL": "${COOLIFY_URL}",
+        "COOLIFY_TOKEN": "${COOLIFY_TOKEN}"
+      }
     }
   }
 }

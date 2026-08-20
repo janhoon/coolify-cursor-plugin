@@ -1,6 +1,6 @@
 ---
 name: operate-coolify
-description: Operate a self-hosted Coolify instance via built-in MCP and /api/v1. Use when listing apps, deploying, restarting, reading logs, checking health, or setting env vars (never print values).
+description: Operate a self-hosted Coolify instance via built-in MCP and /api/v1. Use when listing apps, deploying, restarting, reading logs, checking health, checking deploy webhooks, or setting env vars (never print values).
 ---
 
 # Operate Coolify
@@ -9,7 +9,7 @@ description: Operate a self-hosted Coolify instance via built-in MCP and /api/v1
 
 - Base URL from plugin variable `COOLIFY_URL` (no trailing slash).
 - Token from plugin variable `COOLIFY_TOKEN`. Header: `Authorization: Bearer <token>` and `Accept: application/json`.
-- Never print the token or any env/OIDC secret.
+- Never print the token, any env/OIDC secret, or webhook URLs/tokens.
 
 ## Read first
 
@@ -28,6 +28,20 @@ REST fallbacks (official `/api/v1`):
 - `GET /api/v1/services`
 - `GET /api/v1/projects`
 - `GET /api/v1/deployments`
+
+## Application deploy webhook
+
+Coolify 4.3.x applications already have a built-in deploy webhook (`manual_webhook_secret_github|gitlab|bitbucket|gitea`). Built-in MCP `get_application` strips those fields. Do not scrape the dashboard.
+
+Use MCP `application_webhook` on `coolify-api`:
+
+- Required: `uuid`
+- Optional: `action` = `get` | `list` (same resource: one application)
+- Optional: `reveal` (default `false`)
+
+Default reply to the user: exists yes/no, resource uuid, provider names when secrets are present. No URL, no token.
+
+Set `reveal=true` only when the caller explicitly needs the URL for a CI secret. The tool still returns values to the MCP client; the client must not echo URL or token to the user. Do not log secrets.
 
 ## Writes
 

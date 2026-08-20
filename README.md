@@ -1,6 +1,6 @@
 # Coolify
 
-Cursor plugin for a self-hosted [Coolify](https://coolify.io) instance. Talks to Coolify's built-in MCP at `/mcp` and keeps writes on the official `/api/v1` REST surface.
+Cursor plugin for a self-hosted [Coolify](https://coolify.io) instance. Talks to Coolify's built-in MCP at `/mcp`, adds a small REST helper for application deploy webhooks, and keeps writes on the official `/api/v1` REST surface.
 
 ## Install
 
@@ -37,11 +37,15 @@ On Coolify 4.3 the built-in MCP is mostly read-only (apps, servers, projects, se
 | Kind | Name | What it does |
 | :--- | :--- | :--- |
 | MCP | `coolify` | Streamable HTTP to `${COOLIFY_URL}/mcp` |
-| Skill | `operate-coolify` | List, deploy, restart, set env, and read logs without leaking secrets |
+| MCP | `coolify-api` | Local stdio REST helper: `application_webhook` |
+| Skill | `operate-coolify` | List, deploy, restart, set env, webhooks, and read logs without leaking secrets |
 | Rule | `coolify-ops` | Always-on house rules |
 | Command | `coolify-status` | Instance version plus application/service health |
 | Command | `coolify-deploy` | Deploy one resource by UUID |
+| Command | `coolify-webhook` | Check whether an app's built-in deploy webhook exists |
 
 ## Secrets
 
-Never print token values, OIDC client secrets, or env values. Report key names and locked/unlocked only.
+Never print token values, OIDC client secrets, env values, or webhook URLs/tokens. Report key names, locked/unlocked, webhook exists yes/no, and git provider names only.
+
+Use `application_webhook` (not `get_application`, not the dashboard) to see if Coolify's built-in deploy webhook is present. Built-in MCP redacts `manual_webhook_secret_*`. Pass `reveal=true` only when the caller must put the URL in a CI secret; even then do not echo URL or token in chat.
